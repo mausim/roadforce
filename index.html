@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="RoadForce — a community-powered road damage reporting and maintenance platform.">
+  <title>RoadForce | Make Every Road Safer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="RoadForce home">
+      <span class="brand-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 4h18l11 40H4L15 4Z" fill="currentColor"/><path d="M22 9h4l-1 8h-4l1-8Zm-2 14h4l-1 8h-4l1-8Zm-2 14h4l-.4 3h-4l.4-3Z" fill="#07101d"/><path d="M10 39 17 13m21 26-7-26" stroke="#07101d" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="brand-name">ROAD<span>FORCE</span><small>SMART ROAD CARE NETWORK</small></span>
+    </a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" class="nav-link active" data-view="home">Home</a>
+      <a href="#report" class="nav-link" data-view="report">Report Issue</a>
+      <a href="#track" class="nav-link" data-view="track">Track Report</a>
+      <a href="#dashboard" class="nav-link" data-view="dashboard">Dashboard</a>
+      <button class="icon-btn notification-btn" id="notificationBtn" aria-label="Notifications">♧<i id="notificationDot"></i></button>
+      <button class="btn btn-ghost" id="authButton">Login / Sign up</button>
+      <button class="btn btn-neon" id="headerReport">＋ New Report</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero page-section" id="home">
+      <div class="hero-copy">
+        <div class="kicker"><span class="live-dot"></span> CIVIC TECH • ROAD SAFETY PLATFORM</div>
+        <h1>Make every<br>road <em>safer.</em></h1>
+        <p>See a pothole? Spot a damaged street? Report it, track the repair, and help your community move forward — one safer road at a time.</p>
+        <div class="hero-actions"><button class="btn btn-neon btn-large" data-go="report">Report road damage <span>↗</span></button><button class="btn btn-outline btn-large" data-go="track">Track a complaint</button></div>
+        <div class="hero-proof"><div class="proof-icon">⌖</div><span><b>Community-powered action</b><small>From first report to final repair.</small></span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo"></div><div class="photo-scan"></div>
+        <div class="floating-status"><span class="status-pulse"></span><span><b>ROAD ISSUE DETECTED</b><small>Report • Review • Repair</small></span></div>
+        <div class="hero-coordinate">31.3260° N&nbsp; 75.5762° E <span>● LIVE DEMO</span></div>
+        <div class="hero-orbit"></div>
+      </div>
+    </section>
+
+    <section class="metric-strip" id="metrics">
+      <div class="metric"><span class="metric-symbol cyan">▤</span><span><b id="metricTotal">0</b><small>Total reports</small></span></div>
+      <div class="metric"><span class="metric-symbol purple">◷</span><span><b id="metricOpen">0</b><small>Open issues</small></span></div>
+      <div class="metric"><span class="metric-symbol green">✓</span><span><b id="metricResolved">0</b><small>Resolved</small></span></div>
+      <div class="metric"><span class="metric-symbol orange">⚑</span><span><b id="metricUrgent">0</b><small>High priority</small></span></div>
+    </section>
+
+    <section class="content-section page-section" id="report">
+      <div class="section-head"><div><div class="kicker">01 / CITIZEN PORTAL</div><h2>Report a road <em>issue.</em></h2><p>Give the maintenance team the details they need to act.</p></div><span class="section-chip">QUICK & SIMPLE</span></div>
+      <div class="two-col">
+        <form class="panel report-form" id="reportForm">
+          <div class="panel-title"><span class="panel-icon">＋</span><div><h3>New complaint</h3><small>Fields marked * are required</small></div></div>
+          <div class="form-grid">
+            <label class="field">Issue category *<select name="category" required><option value="">Select issue type</option><option>Pothole</option><option>Road cracks</option><option>Damaged street</option><option>Waterlogging</option><option>Broken footpath</option><option>Missing manhole cover</option><option>Other</option></select></label>
+            <label class="field">Priority level *<select name="priority" required><option value="Medium">Medium</option><option value="Low">Low</option><option value="High">High</option><option value="Critical">Critical</option></select></label>
+            <label class="field full">Location / street address *<input name="location" required maxlength="140" placeholder="Street, area, city"></label>
+            <div class="field full location-tools"><button class="btn btn-soft" type="button" id="locateBtn">◎ Capture my location</button><span id="locationStatus">Location permission is requested only when you click.</span></div>
+            <input type="hidden" name="latitude"><input type="hidden" name="longitude">
+            <label class="field full">Describe the issue *<textarea name="description" required rows="4" maxlength="600" placeholder="What is damaged? Is it affecting traffic or pedestrians?"></textarea></label>
+            <label class="field full">Upload photograph <input type="file" name="photo" accept="image/*"><small class="hint">Optional · image up to 1.5 MB for this demo</small></label>
+            <div class="field full image-preview-wrap" id="imagePreviewWrap" hidden><img id="imagePreview" alt="Selected issue preview"><button type="button" id="removeImage" class="remove-image">Remove image</button></div>
+          </div>
+          <button class="btn btn-neon submit-wide" type="submit">Submit road report <span>↗</span></button>
+          <p class="form-footnote">Please submit reports from a safe place. Do not include private or sensitive information.</p>
+        </form>
+        <aside class="side-stack">
+          <div class="info-panel map-panel"><div class="map-grid"></div><div class="map-pin">⌖</div><div class="map-caption"><b>Location matters.</b><small>Capture GPS coordinates or enter the street address manually.</small></div><div class="map-coords" id="mapCoords">GPS NOT CAPTURED</div></div>
+          <div class="info-panel steps-panel"><div class="kicker">HOW ROADFORCE WORKS</div><div class="mini-step"><b>01</b><span><strong>Citizen reports</strong><small>Issue details, image and location.</small></span></div><div class="mini-step"><b>02</b><span><strong>Authority reviews</strong><small>Priority and maintenance team assigned.</small></span></div><div class="mini-step"><b>03</b><span><strong>Repair is tracked</strong><small>Status updates until resolution.</small></span></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section page-section" id="track">
+      <div class="section-head"><div><div class="kicker">02 / TRANSPARENT PROGRESS</div><h2>Track your <em>complaint.</em></h2><p>Use your report ID to check the latest available update.</p></div></div>
+      <div class="panel track-panel"><div class="track-search"><label class="field">Complaint ID<input id="trackInput" placeholder="Example: RF-123456"></label><button class="btn btn-neon" id="trackButton">Track report →</button></div><div id="trackResult" class="track-result"><span class="track-placeholder">⌖</span><p>Enter your complaint ID to see its status, priority and assigned team.</p></div></div>
+    </section>
+
+    <section class="content-section page-section" id="dashboard">
+      <div class="section-head"><div><div class="kicker">03 / OPERATIONS OVERVIEW</div><h2>Road issue <em>dashboard.</em></h2><p>Search, filter and review community reports.</p></div><button class="btn btn-outline" id="exportBtn">⇩ Export CSV</button></div>
+      <div class="dashboard-tools"><label class="search-control">⌕ <input id="searchReports" placeholder="Search ID, location or issue..."></label><div class="filter-controls"><select id="statusFilter" aria-label="Filter by status"><option value="All">All statuses</option><option>Reported</option><option>Under Review</option><option>Assigned</option><option>In Progress</option><option>Resolved</option><option>Rejected</option></select><select id="priorityFilter" aria-label="Filter by priority"><option value="All">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></div></div>
+      <div class="table-wrap panel"><table><thead><tr><th>REPORT</th><th>LOCATION</th><th>PRIORITY</th><th>STATUS</th><th>TEAM</th><th>DATE</th><th>DETAILS</th></tr></thead><tbody id="reportsTable"></tbody></table><div class="table-empty" id="tableEmpty" hidden>No reports match these filters.</div></div>
+      <div class="admin-gate panel" id="adminGate"><div class="admin-lock">⌑</div><div><b>Municipal authority workspace</b><p>Admin sign-in is required to review reports, assign teams and update repair status.</p></div><button class="btn btn-neon" id="adminLoginBtn">Admin login</button></div>
+      <div class="admin-workspace" id="adminWorkspace" hidden>
+        <div class="section-head admin-heading"><div><div class="kicker">ADMIN CONTROL CENTRE</div><h2>Manage <em>repairs.</em></h2><p>Update status, assign maintenance teams and add internal notes.</p></div><span class="admin-badge">● ADMIN ACCESS</span></div>
+        <div class="panel admin-table-wrap"><table><thead><tr><th>REPORT / AREA</th><th>PRIORITY</th><th>ASSIGN TEAM</th><th>UPDATE STATUS</th><th>SAVE</th></tr></thead><tbody id="adminTable"></tbody></table><div class="table-empty" id="adminEmpty" hidden>No reports to manage yet.</div></div>
+      </div>
+    </section>
+
+    <section class="bottom-cta page-section"><div><div class="kicker">YOUR REPORT CAN START CHANGE</div><h2>Notice it. Report it.<br><em>RoadForce it.</em></h2><p>Safer streets are built when citizens and maintenance teams work together.</p></div><button class="btn btn-neon btn-large" data-go="report">Submit a report ↗</button></section>
+  </main>
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-symbol"><svg viewBox="0 0 48 48"><path d="M15 4h18l11 40H4L15 4Z" fill="currentColor"/><path d="M22 9h4l-1 8h-4l1-8Zm-2 14h4l-1 8h-4l1-8Z" fill="#07101d"/></svg></span><span class="brand-name">ROAD<span>FORCE</span><small>SMART ROAD CARE NETWORK</small></span></a><p>Community-powered road safety platform · Student project prototype</p><span>© 2026 RoadForce</span></footer>
+
+  <dialog class="modal" id="authDialog"><form id="authForm"><button type="button" class="modal-close" data-close="authDialog">×</button><div class="kicker">ROADFORCE ACCOUNT</div><h2 id="authTitle">Welcome back.</h2><p class="modal-subtitle" id="authSubtitle">Login to submit and manage your reports.</p><div id="nameField" class="field" hidden>Full name<input name="name" maxlength="60" placeholder="Your name"></div><label class="field">Email address<input name="email" type="email" required placeholder="you@example.com"></label><label class="field">Password<input name="password" type="password" required minlength="6" placeholder="At least 6 characters"></label><div class="modal-error" id="authError"></div><button class="btn btn-neon submit-wide" id="authSubmit" type="submit">Login</button><button class="text-switch" type="button" id="authSwitch">New here? Create an account</button><p class="demo-credentials"></p></form></dialog>
+  <dialog class="modal" id="detailDialog"><div class="detail-modal" id="detailContent"></div></dialog>
+  <dialog class="modal notification-modal" id="notificationDialog"><div class="detail-modal"><button type="button" class="modal-close" data-close="notificationDialog">×</button><div class="kicker">ACTIVITY CENTRE</div><h2>Notifications</h2><div id="notificationList"></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
